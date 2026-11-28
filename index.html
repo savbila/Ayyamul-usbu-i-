@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أَيَّامُ اْلأُسْبُوْعِ - MPI Muthola'ah 3D Pixar</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Amiri & Cairo untuk Arab berharakat jelas, Fredoka & Nunito untuk nuansa 3D Pixar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            pixar: ['Fredoka', 'Nunito', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+            arab: ['Amiri', 'serif'],
+            arabModern: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            skyPixar: '#38BDF8',
+            goldPixar: '#FBBF24',
+            emeraldPixar: '#10B981',
+            coralPixar: '#FB7185',
+            purplePixar: '#A855F7',
+            orangePixar: '#F97316',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       3D PIXAR CLAY / GLOSSY TACTILE DESIGN SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-gradient: linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 45%, #FEF9C3 100%);
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #1E293B;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-pixar {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .font-arab {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      line-height: 2.1;
+    }
+
+    .font-arab-ui {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+    }
+
+    /* Claymorphic 3D Card */
+    .pixar-card {
+      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+      border-radius: 28px;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 14px 28px -6px rgba(15, 23, 42, 0.12),
+        0 6px 0px 0px #CBD5E1,
+        inset 0 6px 12px rgba(255, 255, 255, 0.95),
+        inset 0 -6px 12px rgba(148, 163, 184, 0.15);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    /* Colored 3D Clay Cards */
+    .pixar-card-sky {
+      background: linear-gradient(145deg, #38BDF8 0%, #0284C7 100%);
+      border: 3px solid #7DD3FC;
+      box-shadow: 0 10px 20px -5px rgba(2, 132, 199, 0.35), 0 6px 0 #0369A1, inset 0 4px 10px rgba(255,255,255,0.5);
+    }
+    .pixar-card-gold {
+      background: linear-gradient(145deg, #FCD34D 0%, #F59E0B 100%);
+      border: 3px solid #FDE68A;
+      box-shadow: 0 10px 20px -5px rgba(245, 158, 11, 0.35), 0 6px 0 #B45309, inset 0 4px 10px rgba(255,255,255,0.6);
+    }
+    .pixar-card-emerald {
+      background: linear-gradient(145deg, #34D399 0%, #059669 100%);
+      border: 3px solid #A7F3D0;
+      box-shadow: 0 10px 20px -5px rgba(5, 150, 105, 0.35), 0 6px 0 #047857, inset 0 4px 10px rgba(255,255,255,0.5);
+    }
+    .pixar-card-purple {
+      background: linear-gradient(145deg, #C084FC 0%, #7E22CE 100%);
+      border: 3px solid #E9D5FF;
+      box-shadow: 0 10px 20px -5px rgba(126, 34, 206, 0.35), 0 6px 0 #581C87, inset 0 4px 10px rgba(255,255,255,0.5);
+    }
+    .pixar-card-coral {
+      background: linear-gradient(145deg, #FB7185 0%, #E11D48 100%);
+      border: 3px solid #FECDD3;
+      box-shadow: 0 10px 20px -5px rgba(225, 29, 72, 0.35), 0 6px 0 #9F1239, inset 0 4px 10px rgba(255,255,255,0.5);
+    }
+
+    /* 3D Tactile Bouncy Button */
+    .btn-3d {
+      position: relative;
+      border-radius: 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(5px) scale(0.97);
+    }
+
+    .btn-3d-blue {
+      background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+      color: white;
+      border: 2px solid #7DD3FC;
+      box-shadow: 0 6px 0 #0369A1, 0 10px 18px rgba(2, 132, 199, 0.3), inset 0 3px 6px rgba(255,255,255,0.55);
+    }
+    .btn-3d-blue:active:not(:disabled) {
+      box-shadow: 0 1px 0 #0369A1, 0 4px 8px rgba(2, 132, 199, 0.3);
+    }
+
+    .btn-3d-gold {
+      background: linear-gradient(180deg, #FBBF24 0%, #D97706 100%);
+      color: #451A03;
+      border: 2px solid #FDE68A;
+      box-shadow: 0 6px 0 #92400E, 0 10px 18px rgba(217, 119, 6, 0.3), inset 0 3px 6px rgba(255,255,255,0.65);
+    }
+    .btn-3d-gold:active:not(:disabled) {
+      box-shadow: 0 1px 0 #92400E, 0 4px 8px rgba(217, 119, 6, 0.3);
+    }
+
+    .btn-3d-green {
+      background: linear-gradient(180deg, #34D399 0%, #059669 100%);
+      color: white;
+      border: 2px solid #A7F3D0;
+      box-shadow: 0 6px 0 #065F46, 0 10px 18px rgba(5, 150, 105, 0.3), inset 0 3px 6px rgba(255,255,255,0.55);
+    }
+    .btn-3d-green:active:not(:disabled) {
+      box-shadow: 0 1px 0 #065F46, 0 4px 8px rgba(5, 150, 105, 0.3);
+    }
+
+    .btn-3d-purple {
+      background: linear-gradient(180deg, #C084FC 0%, #7E22CE 100%);
+      color: white;
+      border: 2px solid #E9D5FF;
+      box-shadow: 0 6px 0 #581C87, 0 10px 18px rgba(126, 34, 206, 0.3), inset 0 3px 6px rgba(255,255,255,0.55);
+    }
+    .btn-3d-purple:active:not(:disabled) {
+      box-shadow: 0 1px 0 #581C87, 0 4px 8px rgba(126, 34, 206, 0.3);
+    }
+
+    .btn-3d-coral {
+      background: linear-gradient(180deg, #FB7185 0%, #E11D48 100%);
+      color: white;
+      border: 2px solid #FECDD3;
+      box-shadow: 0 6px 0 #9F1239, 0 10px 18px rgba(225, 29, 72, 0.3), inset 0 3px 6px rgba(255,255,255,0.55);
+    }
+    .btn-3d-coral:active:not(:disabled) {
+      box-shadow: 0 1px 0 #9F1239, 0 4px 8px rgba(225, 29, 72, 0.3);
+    }
+
+    .btn-3d-white {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+      color: #334155;
+      border: 2px solid #E2E8F0;
+      box-shadow: 0 6px 0 #94A3B8, 0 10px 16px rgba(15, 23, 42, 0.1), inset 0 3px 6px rgba(255,255,255,0.9);
+    }
+    .btn-3d-white:active:not(:disabled) {
+      box-shadow: 0 1px 0 #94A3B8;
+    }
+
+    /* Active Navigation Pill */
+    .nav-active {
+      transform: translateY(3px) scale(1.03);
+      ring: 4px solid #FDE047;
+      outline: 3px solid #FACC15;
+    }
+
+    /* Floating Clouds & Pixar Ambience */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* 3D Flip Card for Materi & Memory Game */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 24px;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Glossy Highlight Reflection */
+    .gloss-overlay {
+      position: relative;
+      overflow: hidden;
+    }
+    .gloss-overlay::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: -20%;
+      width: 140%;
+      height: 60%;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 70%);
+      pointer-events: none;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body class="pb-16">
+  <!-- Confetti Canvas untuk Selebrasi -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Dekorasi Awan & Bintang 3D Latar Belakang -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute top-6 left-4 md:left-12 opacity-80 animate-float">
+      <svg width="120" height="70" viewBox="0 0 120 70">
+        <defs>
+          <radialGradient id="cloudGrad" cx="40%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="100%" stop-color="#E0F2FE" />
+          </radialGradient>
+        </defs>
+        <path d="M25,58 H92 A20,20 0 0,0 92,18 A26,26 0 0,0 44,14 A22,22 0 0,0 25,58 Z" fill="url(#cloudGrad)" />
+      </svg>
+    </div>
+    <div class="absolute top-20 right-4 md:right-16 opacity-75 animate-float" style="animation-delay: 1.8s;">
+      <svg width="100" height="60" viewBox="0 0 120 70">
+        <path d="M25,58 H92 A20,20 0 0,0 92,18 A26,26 0 0,0 44,14 A22,22 0 0,0 25,58 Z" fill="url(#cloudGrad)" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Container Utama -->
+  <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+
+    <!-- ========================================================================
+         HEADER BERANDA GAYA 3D PIXAR
+         ======================================================================== -->
+    <header class="pixar-card gloss-overlay p-4 sm:p-6 mb-6 relative overflow-hidden">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <!-- Karakter Santri 3D SVG + Judul -->
+        <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4">
+          <!-- Karakter Santri 3D Pixar Style -->
+          <div class="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 animate-float">
+            <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-lg">
+              <defs>
+                <radialGradient id="skin3d" cx="38%" cy="32%" r="65%">
+                  <stop offset="0%" stop-color="#FFE4C4"/>
+                  <stop offset="70%" stop-color="#F5B886"/>
+                  <stop offset="100%" stop-color="#D98A54"/>
+                </radialGradient>
+                <radialGradient id="peci3d" cx="35%" cy="25%" r="70%">
+                  <stop offset="0%" stop-color="#334155"/>
+                  <stop offset="70%" stop-color="#0F172A"/>
+                  <stop offset="100%" stop-color="#020617"/>
+                </radialGradient>
+                <radialGradient id="baju3d" cx="35%" cy="25%" r="75%">
+                  <stop offset="0%" stop-color="#34D399"/>
+                  <stop offset="70%" stop-color="#059669"/>
+                  <stop offset="100%" stop-color="#064E3B"/>
+                </radialGradient>
+              </defs>
+              <!-- Badan / Koko Santri -->
+              <path d="M30,132 C30,102 48,92 70,92 C92,92 110,102 110,132 Z" fill="url(#baju3d)"/>
+              <path d="M62,92 L70,112 L78,92 Z" fill="#ECFDF5"/>
+              <!-- Leher -->
+              <rect x="61" y="78" width="18" height="18" rx="8" fill="#E6A16E"/>
+              <!-- Telinga -->
+              <circle cx="36" cy="58" r="9" fill="url(#skin3d)"/>
+              <circle cx="104" cy="58" r="9" fill="url(#skin3d)"/>
+              <!-- Kepala 3D -->
+              <rect x="38" y="26" width="64" height="62" rx="30" fill="url(#skin3d)"/>
+              <!-- Peci Hitam 3D -->
+              <path d="M37,40 C37,18 103,18 103,40 L101,45 C78,41 62,41 39,45 Z" fill="url(#peci3d)"/>
+              <path d="M46,24 Q70,19 94,24" stroke="#64748B" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.6"/>
+              <!-- Mata Besar Ekspresif ala Pixar -->
+              <ellipse cx="56" cy="56" rx="7" ry="8" fill="#FFFFFF"/>
+              <circle cx="57" cy="56" r="4.5" fill="#1E293B"/>
+              <circle cx="58.5" cy="54" r="1.8" fill="#FFFFFF"/>
+              <ellipse cx="84" cy="56" rx="7" ry="8" fill="#FFFFFF"/>
+              <circle cx="83" cy="56" r="4.5" fill="#1E293B"/>
+              <circle cx="84.5" cy="54" r="1.8" fill="#FFFFFF"/>
+              <!-- Alis -->
+              <path d="M48,46 Q56,42 63,46" stroke="#451A03" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path d="M77,46 Q84,42 92,46" stroke="#451A03" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <!-- Pipi Merona -->
+              <ellipse cx="47" cy="66" rx="5" ry="3" fill="#FB7185" opacity="0.45"/>
+              <ellipse cx="93" cy="66" rx="5" ry="3" fill="#FB7185" opacity="0.45"/>
+              <!-- Senyum Ceria -->
+              <path d="M58,69 Q70,80 82,69" stroke="#9A3412" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 border-2 border-amber-300 text-amber-800 text-xs sm:text-sm font-extrabold mb-1 shadow-sm">
+              <span>🕌</span>
+              <span>MUTHOLA'AH • KELAS 1 SMP PESANTREN</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-800 font-pixar tracking-tight flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <span class="font-arab text-3xl sm:text-5xl text-sky-600 drop-shadow-sm">أَيَّامُ اْلأُسْبُوْعِ</span>
+              <span class="text-slate-700">(Ayyamul Usbu'i)</span>
+            </h1>
+            <p class="text-slate-600 font-bold text-sm sm:text-base mt-0.5">
+              Mengenal Nama-Nama Hari dalam Bahasa Arab dengan Seru & Interaktif!
+            </p>
+          </div>
+        </div>
+
+        <!-- Kontrol Suara & Status Santri -->
+        <div class="flex items-center gap-2.5">
+          <button id="btn-sound-toggle" onclick="toggleSound()" class="btn-3d btn-3d-gold px-4 py-2.5 text-sm sm:text-base" title="Suara Efek">
+            <span id="sound-icon" class="text-lg">🔊</span>
+            <span id="sound-label">Suara Aktif</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ======================================================================
+           NAVIGASI 6 MENU UTAMA (3D PIXAR BUTTONS)
+           ====================================================================== -->
+      <nav aria-label="Menu Utama" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 mt-5 pt-4 border-t-2 border-slate-100">
+        <button onclick="switchMenu('panduan')" id="nav-panduan" class="btn-3d btn-3d-blue py-3 px-3 text-sm sm:text-base flex-col sm:flex-row">
+          <span class="text-xl">🧭</span>
+          <span>1. Panduan</span>
+        </button>
+        <button onclick="switchMenu('tujuan')" id="nav-tujuan" class="btn-3d btn-3d-green py-3 px-3 text-sm sm:text-base flex-col sm:flex-row">
+          <span class="text-xl">🎯</span>
+          <span>2. Tujuan</span>
+        </button>
+        <button onclick="switchMenu('materi')" id="nav-materi" class="btn-3d btn-3d-gold py-3 px-3 text-sm sm:text-base flex-col sm:flex-row">
+          <span class="text-xl">📖</span>
+          <span>3. Materi</span>
+        </button>
+        <button onclick="switchMenu('gim')" id="nav-gim" class="btn-3d btn-3d-purple py-3 px-3 text-sm sm:text-base flex-col sm:flex-row">
+          <span class="text-xl">🎮</span>
+          <span>4. Gim (4)</span>
+        </button>
+        <button onclick="switchMenu('kuis')" id="nav-kuis" class="btn-3d btn-3d-coral py-3 px-3 text-sm sm:text-base flex-col sm:flex-row">
+          <span class="text-xl">🏆</span>
+          <span>5. Kuis (7)</span>
+        </button>
+        <button onclick="switchMenu('pengembang')" id="nav-pengembang" class="btn-3d btn-3d-white py-3 px-3 text-sm sm:text-base flex-col sm:flex-row">
+          <span class="text-xl">👩‍🏫</span>
+          <span>6. Pengembang</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ========================================================================
+         AREA KONTEN DINAMIS
+         ======================================================================== -->
+    <main id="app-content">
+
+      <!-- ====================================================================
+           MENU 1: PANDUAN PENGGUNAAN (دَلِيْلُ الاِسْتِخْدَامِ)
+           ==================================================================== -->
+      <section id="sec-panduan" class="animate-pop">
+        <div class="pixar-card p-6 sm:p-8">
+          <div class="text-center mb-6">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-sky-100 text-sky-700 font-extrabold text-sm mb-2">
+              <span class="font-arab-ui text-base ml-1">دَلِيْلُ الاِسْتِخْدَامِ</span> • PANDUAN BELAJAR
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 font-pixar">
+              Ahlan wa Sahlan, Santri Hebat! 👋
+            </h2>
+            <p class="text-slate-600 font-semibold mt-1 max-w-2xl mx-auto">
+              Yuk ikuti langkah-langkah mudah di bawah ini agar belajarmu tentang nama-nama hari dalam Bahasa Arab menjadi sangat menyenangkan!
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Langkah 1 -->
+            <div class="pixar-card-green text-white rounded-3xl p-5 gloss-overlay">
+              <div class="w-12 h-12 rounded-2xl bg-white/25 flex items-center justify-center text-2xl mb-3 shadow-inner">🎯</div>
+              <h3 class="font-pixar text-xl font-bold mb-1">1. Baca Tujuan Belajar</h3>
+              <p class="text-emerald-50 text-sm font-semibold leading-relaxed">
+                Klik menu <strong>Tujuan</strong> untuk mengetahui target hafalan dan pemahamanmu pada pelajaran Muthola'ah hari ini.
+              </p>
+            </div>
+
+            <!-- Langkah 2 -->
+            <div class="pixar-card-gold text-amber-950 rounded-3xl p-5 gloss-overlay">
+              <div class="w-12 h-12 rounded-2xl bg-white/40 flex items-center justify-center text-2xl mb-3 shadow-inner">📖</div>
+              <h3 class="font-pixar text-xl font-bold mb-1">2. Simak & Dengarkan Materi</h3>
+              <p class="text-amber-900 text-sm font-semibold leading-relaxed">
+                Buka menu <strong>Materi</strong>. Tekan tombol speaker 🔊 untuk mendengarkan pelafalan Arab yang fasih dan balik kartu hari untuk melihat artinya.
+              </p>
+            </div>
+
+            <!-- Langkah 3 -->
+            <div class="pixar-card-purple text-white rounded-3xl p-5 gloss-overlay">
+              <div class="w-12 h-12 rounded-2xl bg-white/25 flex items-center justify-center text-2xl mb-3 shadow-inner">🎮</div>
+              <h3 class="font-pixar text-xl font-bold mb-1">3. Bermain 4 Gim Seru</h3>
+              <p class="text-purple-100 text-sm font-semibold leading-relaxed">
+                Uji ingatanmu melalui <strong>4 Gim Interaktif</strong>: Urutkan Hari, Kartu Memori 3D, Tangkap Kata Cepat, dan Susun Huruf Hijaiyah!
+              </p>
+            </div>
+
+            <!-- Langkah 4 -->
+            <div class="pixar-card-coral text-white rounded-3xl p-5 gloss-overlay">
+              <div class="w-12 h-12 rounded-2xl bg-white/25 flex items-center justify-center text-2xl mb-3 shadow-inner">🏆</div>
+              <h3 class="font-pixar text-xl font-bold mb-1">4. Kerjakan Kuis Evaluasi</h3>
+              <p class="text-rose-100 text-sm font-semibold leading-relaxed">
+                Masuk ke menu <strong>Kuis</strong>, isi namamu, lalu jawab 7 soal pilihan ganda untuk mendapatkan Sertifikat Nilai 3D!
+              </p>
+            </div>
+
+            <!-- Langkah 5 -->
+            <div class="pixar-card-sky text-white rounded-3xl p-5 gloss-overlay">
+              <div class="w-12 h-12 rounded-2xl bg-white/25 flex items-center justify-center text-2xl mb-3 shadow-inner">🔊</div>
+              <h3 class="font-pixar text-xl font-bold mb-1">5. Gunakan Suara & Sentuhan</h3>
+              <p class="text-sky-100 text-sm font-semibold leading-relaxed">
+                Aplikasi ini dapat digunakan di <strong>HP, Tablet, maupun Laptop</strong>. Pastikan volume perangkatmu menyala agar lebih seru!
+              </p>
+            </div>
+
+            <!-- Tombol Mulai Cepat -->
+            <div class="bg-slate-50 border-3 border-dashed border-sky-300 rounded-3xl p-5 flex flex-col items-center justify-center text-center">
+              <span class="text-4xl mb-2">🚀</span>
+              <h3 class="font-pixar text-lg font-bold text-slate-800 mb-2">Siap Memulai Petualangan?</h3>
+              <button onclick="switchMenu('tujuan')" class="btn-3d btn-3d-blue px-6 py-3 text-base w-full">
+                Mulai Belajar Sekarang ➔
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           MENU 2: TUJUAN PEMBELAJARAN (أَهْدَافُ التَّعَلُّمِ)
+           ==================================================================== -->
+      <section id="sec-tujuan" class="hidden animate-pop">
+        <div class="pixar-card p-6 sm:p-8">
+          <div class="text-center mb-6">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-sm mb-2">
+              <span class="font-arab-ui text-base ml-1">أَهْدَافُ التَّعَلُّمِ</span> • TUJUAN PEMBELAJARAN
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 font-pixar">
+              Target Belajar Santri Kelas 1 SMP
+            </h2>
+          </div>
+
+          <!-- Kotak Tujuan Utama -->
+          <div class="pixar-card-emerald text-white p-6 sm:p-8 rounded-3xl mb-6 gloss-overlay relative overflow-hidden">
+            <div class="flex flex-col md:flex-row items-center gap-6">
+              <div class="w-20 h-20 rounded-3xl bg-white/25 flex items-center justify-center text-5xl flex-shrink-0 shadow-inner">
+                🎯
+              </div>
+              <div class="text-center md:text-left">
+                <div class="text-emerald-100 font-extrabold text-xs sm:text-sm uppercase tracking-wider mb-1">
+                  Kompetensi Dasar / Tujuan Utama
+                </div>
+                <p class="text-xl sm:text-2xl font-extrabold font-pixar leading-snug">
+                  "Siswa mampu memahami dan menyebutkan hari-hari dalam bahasa Arab (<span class="font-arab text-2xl sm:text-3xl text-amber-200">أَيَّامُ اْلأُسْبُوْعِ</span>) dengan pelafalan dan makna yang benar."
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Indikator Pencapaian -->
+          <h3 class="font-pixar text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+            <span>✨</span> Indikator Keberhasilan Santri:
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 flex items-start gap-3">
+              <span class="w-8 h-8 rounded-xl bg-sky-500 text-white font-extrabold flex items-center justify-center flex-shrink-0">1</span>
+              <div>
+                <h4 class="font-bold text-slate-800">Membaca Teks Muthola'ah</h4>
+                <p class="text-sm text-slate-600 font-semibold mt-0.5">Mampu membaca teks <span class="font-arab font-bold text-sky-700">أَيَّامُ اْلأُسْبُوْعِ</span> dengan harakat yang tepat.</p>
+              </div>
+            </div>
+            <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 flex items-start gap-3">
+              <span class="w-8 h-8 rounded-xl bg-amber-500 text-white font-extrabold flex items-center justify-center flex-shrink-0">2</span>
+              <div>
+                <h4 class="font-bold text-slate-800">Menghafal & Mengartikan</h4>
+                <p class="text-sm text-slate-600 font-semibold mt-0.5">Mampu menyebutkan 7 nama hari dalam bahasa Arab beserta arti bahasa Indonesianya.</p>
+              </div>
+            </div>
+            <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-4 flex items-start gap-3">
+              <span class="w-8 h-8 rounded-xl bg-purple-500 text-white font-extrabold flex items-center justify-center flex-shrink-0">3</span>
+              <div>
+                <h4 class="font-bold text-slate-800">Mengurutkan Hari</h4>
+                <p class="text-sm text-slate-600 font-semibold mt-0.5">Mampu mengurutkan hari dari Sabtu (<span class="font-arab font-bold text-purple-700">السَّبْتُ</span>) hingga Jumat (<span class="font-arab font-bold text-purple-700">الْجُمُعَةُ</span>).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <button onclick="switchMenu('materi')" class="btn-3d btn-3d-gold px-8 py-3.5 text-lg">
+              Lanjut ke Materi Pelajaran 📖 ➔
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           MENU 3: MATERI MUTHOLA'AH (الْمَادَّةُ الدِّرَاسِيَّةُ)
+           ==================================================================== -->
+      <section id="sec-materi" class="hidden animate-pop">
+        <div class="pixar-card p-5 sm:p-8 mb-6">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-5">
+            <div>
+              <span class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs sm:text-sm mb-1">
+                <span class="font-arab-ui text-base ml-1">الْمَادَّةُ الدِّرَاسِيَّةُ</span> • TEKS MUTHOLA'AH
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 font-pixar">
+                Bacalah & Dengarkan Teks Berikut
+              </h2>
+            </div>
+            <button onclick="speakFullText()" class="btn-3d btn-3d-blue px-5 py-3 text-base">
+              <span>🔊</span>
+              <span>Dengarkan Semua Teks</span>
+            </button>
+          </div>
+
+          <!-- Papan Tulis Teks Utama Muthola'ah -->
+          <div class="bg-gradient-to-br from-emerald-800 via-emerald-900 to-slate-900 border-8 border-amber-400 rounded-3xl p-6 sm:p-10 text-center shadow-2xl relative overflow-hidden">
+            <div class="absolute top-3 left-4 text-emerald-300/40 text-xs font-bold tracking-widest">سَبُّوْرَةُ الْمُطَالَعَةِ</div>
+            <div class="font-arab text-amber-300 text-4xl sm:text-6xl font-bold mb-4 drop-shadow">
+              أَيَّامُ اْلأُسْبُوْعِ
+            </div>
+            <p class="font-arab text-white text-3xl sm:text-5xl font-bold leading-loose tracking-wide">
+              هِيَ:
+              <span class="hover:text-amber-300 cursor-pointer transition" onclick="speakArabic('السَّبْتُ')">السَّبْتُ،</span>
+              <span class="hover:text-amber-300 cursor-pointer transition" onclick="speakArabic('اْلأَحَدُ')">اْلأَحَدُ،</span>
+              <span class="hover:text-amber-300 cursor-pointer transition" onclick="speakArabic('الاِثْنَانِ')">الاِثْنَانِ،</span>
+              <span class="hover:text-amber-300 cursor-pointer transition" onclick="speakArabic('الثُّلاَثَاءُ')">الثُّلاَثَاءُ،</span>
+              <span class="hover:text-amber-300 cursor-pointer transition" onclick="speakArabic('اْلأَرْبِعَاءُ')">اْلأَرْبِعَاءُ،</span>
+              <span class="hover:text-amber-300 cursor-pointer transition" onclick="speakArabic('الْخَمِيْسُ')">الْخَمِيْسُ،</span>
+              <span class="hover:text-amber-300 cursor-pointer transition" onclick="speakArabic('الْجُمُعَةُ')">الْجُمُعَةُ</span>
+            </p>
+            <div class="mt-4 pt-4 border-t border-emerald-700/70 text-emerald-100 text-sm sm:text-base font-bold">
+              Artinya: "Hari-hari dalam seminggu yaitu: Sabtu, Ahad (Minggu), Senin, Selasa, Rabu, Kamis, Jumat."
+            </div>
+          </div>
+          <p class="text-center text-slate-500 text-xs sm:text-sm font-bold mt-3">
+            💡 Tips: Klik setiap kata pada papan tulis hijau di atas atau klik kartu 3D di bawah untuk membalik dan mendengar pelafalannya!
+          </p>
+        </div>
+
+        <!-- 7 Kartu Interaktif 3D Flip untuk Setiap Hari -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" id="materi-cards-grid">
+          <!-- Diisi via JavaScript -->
+        </div>
+
+        <div class="mt-8 text-center">
+          <button onclick="switchMenu('gim')" class="btn-3d btn-3d-purple px-8 py-4 text-lg">
+            Sudah Hafal? Ayo Main Gim! 🎮 ➔
+          </button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           MENU 4: GIM EDUKATIF (الأَلْعَابُ التَّعْلِيْمِيَّةُ) - 4 GIM MENARIK
+           ==================================================================== -->
+      <section id="sec-gim" class="hidden animate-pop">
+        <div class="pixar-card p-5 sm:p-7">
+          <div class="text-center mb-5">
+            <span class="inline-block px-4 py-1 rounded-full bg-purple-100 text-purple-800 font-extrabold text-xs sm:text-sm mb-1">
+              <span class="font-arab-ui text-base ml-1">الأَلْعَابُ التَّعْلِيْمِيَّةُ</span> • ARENA BERMAIN SANTRI
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 font-pixar">
+              Pilih 1 dari 4 Gim Seru!
+            </h2>
+          </div>
+
+          <!-- Tab Pemilih 4 Gim -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+            <button onclick="selectGame(1)" id="tab-game-1" class="btn-3d btn-3d-blue py-3 px-3 text-sm sm:text-base flex-col">
+              <span class="text-2xl">🔢</span>
+              <span>Gim 1: Urutkan Hari</span>
+            </button>
+            <button onclick="selectGame(2)" id="tab-game-2" class="btn-3d btn-3d-green py-3 px-3 text-sm sm:text-base flex-col">
+              <span class="text-2xl">🃏</span>
+              <span>Gim 2: Memori 3D</span>
+            </button>
+            <button onclick="selectGame(3)" id="tab-game-3" class="btn-3d btn-3d-gold py-3 px-3 text-sm sm:text-base flex-col">
+              <span class="text-2xl">⚡</span>
+              <span>Gim 3: Tangkap Kata</span>
+            </button>
+            <button onclick="selectGame(4)" id="tab-game-4" class="btn-3d btn-3d-coral py-3 px-3 text-sm sm:text-base flex-col">
+              <span class="text-2xl">🧩</span>
+              <span>Gim 4: Susun Huruf</span>
+            </button>
+          </div>
+
+          <!-- Kontainer Area Gim -->
+          <div id="game-arena" class="bg-slate-50 border-3 border-slate-200 rounded-3xl p-4 sm:p-6 min-h-[380px]">
+            <!-- Konten gim aktif dirender lewat JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           MENU 5: KUIS EVALUASI (الاِخْتِبَارُ / الْكُوِيْز) - 7 PG (3 PILIHAN)
+           ==================================================================== -->
+      <section id="sec-kuis" class="hidden animate-pop">
+        <div class="pixar-card p-5 sm:p-8 max-w-3xl mx-auto">
+          <div class="text-center mb-6">
+            <span class="inline-block px-4 py-1 rounded-full bg-rose-100 text-rose-800 font-extrabold text-xs sm:text-sm mb-1">
+              <span class="font-arab-ui text-base ml-1">الاِخْتِبَارُ</span> • EVALUASI PEMAHAMAN
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 font-pixar">
+              Kuis Muthola'ah: Ayyamul Usbu'i
+            </h2>
+          </div>
+
+          <!-- Layar 1: Form Identitas Santri -->
+          <div id="quiz-intro" class="text-center space-y-5">
+            <div class="w-24 h-24 mx-auto rounded-3xl pixar-card-gold flex items-center justify-center text-5xl animate-float">
+              🏆
+            </div>
+            <p class="text-slate-600 font-bold max-w-md mx-auto">
+              Terdapat <strong>7 soal pilihan ganda</strong> (pilihan A, B, C). Masukkan namamu terlebih dahulu sebelum memulai!
+            </p>
+            <div class="max-w-md mx-auto space-y-3 text-left">
+              <div>
+                <label class="block text-sm font-extrabold text-slate-700 mb-1">Nama Lengkap Santri:</label>
+                <input type="text" id="student-name" placeholder="Contoh: Ahmad Zaki" class="w-full px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-sky-500 focus:outline-none font-bold text-slate-800 bg-white shadow-inner" />
+              </div>
+              <div>
+                <label class="block text-sm font-extrabold text-slate-700 mb-1">Kelas:</label>
+                <input type="text" id="student-class" value="1 SMP" class="w-full px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-sky-500 focus:outline-none font-bold text-slate-800 bg-white shadow-inner" />
+              </div>
+            </div>
+            <button onclick="startQuiz()" class="btn-3d btn-3d-coral px-8 py-4 text-lg">
+              Mulai Kuis Sekarang 🚀
+            </button>
+          </div>
+
+          <!-- Layar 2: Soal Kuis -->
+          <div id="quiz-play" class="hidden">
+            <!-- Progress Bar -->
+            <div class="flex items-center justify-between text-sm font-extrabold text-slate-600 mb-2">
+              <span id="quiz-progress-text">Soal 1 dari 7</span>
+              <span id="quiz-score-live" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800">Poin: 0</span>
+            </div>
+            <div class="w-full h-4 bg-slate-200 rounded-full overflow-hidden mb-6 p-0.5 shadow-inner">
+              <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 rounded-full transition-all duration-300" style="width: 14%"></div>
+            </div>
+
+            <!-- Kotak Pertanyaan -->
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-3xl p-5 sm:p-6 mb-5">
+              <div id="quiz-question-text" class="text-lg sm:text-xl font-extrabold text-slate-800 leading-relaxed">
+                <!-- Pertanyaan -->
+              </div>
+            </div>
+
+            <!-- 3 Pilihan Jawaban (A, B, C) -->
+            <div id="quiz-options" class="space-y-3 mb-5">
+              <!-- Opsi A, B, C -->
+            </div>
+
+            <!-- Umpan Balik Langsung -->
+            <div id="quiz-feedback" class="hidden rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base"></div>
+
+            <div class="text-right">
+              <button id="btn-next-question" onclick="nextQuestion()" class="hidden btn-3d btn-3d-blue px-6 py-3 text-base">
+                Soal Berikutnya ➔
+              </button>
+            </div>
+          </div>
+
+          <!-- Layar 3: Sertifikat Hasil 3D Pixar -->
+          <div id="quiz-result" class="hidden text-center">
+            <div class="pixar-card-gold p-6 sm:p-8 rounded-3xl text-amber-950 gloss-overlay border-4 border-amber-200 shadow-2xl mb-6">
+              <div class="text-5xl mb-2">🎓✨</div>
+              <div class="text-xs font-black uppercase tracking-widest text-amber-800">Sertifikat Kelulusan Muthola'ah</div>
+              <h3 class="font-pixar text-2xl sm:text-3xl font-extrabold mt-1" id="cert-name">Nama Santri</h3>
+              <p class="font-bold text-amber-900 text-sm" id="cert-class">Kelas 1 SMP</p>
+
+              <div class="my-5 bg-white/80 backdrop-blur rounded-3xl p-5 max-w-xs mx-auto shadow-inner">
+                <div class="text-xs font-extrabold text-slate-500 uppercase">Nilai Akhir</div>
+                <div class="text-5xl sm:text-6xl font-black font-pixar text-emerald-600 my-1" id="cert-score">100</div>
+                <div class="inline-block px-4 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-sm" id="cert-predicate">
+                  مُمْتَازٌ (Mumtaz!)
+                </div>
+              </div>
+
+              <p class="text-sm font-bold text-amber-950" id="cert-summary">
+                Kamu menjawab benar 7 dari 7 soal!
+              </p>
+            </div>
+
+            <!-- Pembahasan Ringkas -->
+            <div class="text-left bg-slate-50 border-2 border-slate-200 rounded-3xl p-5 mb-6">
+              <h4 class="font-pixar font-bold text-lg text-slate-800 mb-3">📋 Rekap Jawabanmu:</h4>
+              <div id="quiz-review-list" class="space-y-2.5 text-sm"></div>
+            </div>
+
+            <button onclick="resetQuiz()" class="btn-3d btn-3d-purple px-7 py-3.5 text-base">
+              🔄 Ulangi Kuis
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           MENU 6: PENGEMBANG (الْمُطَوِّرُ)
+           ==================================================================== -->
+      <section id="sec-pengembang" class="hidden animate-pop">
+        <div class="pixar-card p-6 sm:p-10 max-w-3xl mx-auto">
+          <div class="text-center mb-6">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-purple-100 text-purple-800 font-extrabold text-sm mb-2">
+              <span class="font-arab-ui text-base ml-1">الْمُطَوِّرُ</span> • PROFIL PENGEMBANG
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 font-pixar">
+              Tentang Pengembang Media
+            </h2>
+          </div>
+
+          <div class="bg-gradient-to-br from-sky-500 via-indigo-500 to-purple-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl gloss-overlay">
+            <div class="flex flex-col md:flex-row items-center gap-6">
+              <!-- Ilustrasi Karakter Santriwati / Ustadzah 3D Pixar Style -->
+              <div class="w-36 h-36 sm:w-44 sm:h-44 flex-shrink-0 bg-white/20 rounded-full p-2 border-4 border-white/50 shadow-xl animate-float">
+                <svg viewBox="0 0 160 160" class="w-full h-full">
+                  <defs>
+                    <radialGradient id="hijab3d" cx="35%" cy="25%" r="75%">
+                      <stop offset="0%" stop-color="#FDE68A"/>
+                      <stop offset="55%" stop-color="#F59E0B"/>
+                      <stop offset="100%" stop-color="#B45309"/>
+                    </radialGradient>
+                    <radialGradient id="faceGirl3d" cx="40%" cy="35%" r="65%">
+                      <stop offset="0%" stop-color="#FFF1E6"/>
+                      <stop offset="70%" stop-color="#FAD2B8"/>
+                      <stop offset="100%" stop-color="#E09F7D"/>
+                    </radialGradient>
+                    <radialGradient id="gamis3d" cx="35%" cy="25%" r="75%">
+                      <stop offset="0%" stop-color="#F472B6"/>
+                      <stop offset="70%" stop-color="#DB2777"/>
+                      <stop offset="100%" stop-color="#831843"/>
+                    </radialGradient>
+                  </defs>
+                  <!-- Gamis / Baju -->
+                  <path d="M28,155 C28,118 52,106 80,106 C108,106 132,118 132,155 Z" fill="url(#gamis3d)"/>
+                  <!-- Jilbab Syar'i 3D -->
+                  <path d="M34,76 C34,30 126,30 126,76 C126,112 112,135 80,138 C48,135 34,112 34,76 Z" fill="url(#hijab3d)"/>
+                  <!-- Wajah -->
+                  <ellipse cx="80" cy="74" rx="31" ry="34" fill="url(#faceGirl3d)"/>
+                  <!-- Bingkai Jilbab Dalam -->
+                  <path d="M49,70 C49,40 111,40 111,70 C111,94 98,108 80,108 C62,108 49,94 49,70 Z" fill="none" stroke="#FEF3C7" stroke-width="4"/>
+                  <!-- Mata Pixar Besar & Berbinar -->
+                  <ellipse cx="67" cy="72" rx="6.5" ry="7.5" fill="#FFFFFF"/>
+                  <circle cx="68" cy="72" r="4.3" fill="#1E293B"/>
+                  <circle cx="69.5" cy="70" r="1.8" fill="#FFFFFF"/>
+                  <ellipse cx="93" cy="72" rx="6.5" ry="7.5" fill="#FFFFFF"/>
+                  <circle cx="92" cy="72" r="4.3" fill="#1E293B"/>
+                  <circle cx="93.5" cy="70" r="1.8" fill="#FFFFFF"/>
+                  <!-- Bulu Mata & Alis -->
+                  <path d="M59,62 Q67,58 74,62" stroke="#451A03" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                  <path d="M86,62 Q93,58 101,62" stroke="#451A03" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                  <!-- Pipi Merona -->
+                  <ellipse cx="58" cy="82" rx="5" ry="3" fill="#FB7185" opacity="0.5"/>
+                  <ellipse cx="102" cy="82" rx="5" ry="3" fill="#FB7185" opacity="0.5"/>
+                  <!-- Senyum Ramah -->
+                  <path d="M70,86 Q80,95 90,86" stroke="#9F1239" stroke-width="3" stroke-linecap="round" fill="none"/>
+                  <!-- Bros Bunga Emas -->
+                  <circle cx="80" cy="116" r="5" fill="#FDE047" stroke="#B45309" stroke-width="1.5"/>
+                </svg>
+              </div>
+
+              <!-- Biodata Lengkap -->
+              <div class="text-center md:text-left space-y-2.5 flex-1">
+                <div class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold tracking-wider uppercase">
+                  Guru Mata Pelajaran Muthola'ah
+                </div>
+                <h3 class="font-pixar text-3xl sm:text-4xl font-extrabold text-amber-200 drop-shadow">
+                  Savira Salsabila
+                </h3>
+                <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-4 space-y-2 border border-white/25 text-sm sm:text-base">
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                    <span class="font-extrabold text-amber-200">🏫 Instansi:</span>
+                    <span class="font-bold">Pondok Pesantren Daar el Qolam 3 Kampus Dza Izza</span>
+                  </div>
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                    <span class="font-extrabold text-amber-200">📚 Mata Pelajaran:</span>
+                    <span class="font-bold">Muthola'ah — Kelas 1 SMP</span>
+                  </div>
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                    <span class="font-extrabold text-amber-200">📌 Topik Materi:</span>
+                    <span class="font-bold">أَيَّامُ اْلأُسْبُوْعِ (Nama-nama Hari dalam Bahasa Arab)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pesan Motivasi -->
+            <div class="mt-6 pt-5 border-t border-white/25 text-center">
+              <p class="font-arab text-2xl sm:text-3xl text-amber-200 mb-1">
+                مَنْ جَدَّ وَجَدَ — تَعَلَّمُوا الْعَرَبِيَّةَ فَإِنَّهَا مِنْ دِيْنِكُمْ
+              </p>
+              <p class="text-sm sm:text-base text-indigo-100 font-semibold italic">
+                "Barang siapa bersungguh-sungguh, pasti akan berhasil. Semangat terus belajar Bahasa Arab, santri-santri hebat!"
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT LOGIC (AUDIO SYNTH, TTS ARABIC, 4 GAMES, 7-QUESTION QUIZ)
+       ========================================================================== -->
+  <script>
+    /* ========================================================================
+       1. DATA UTAMA: 7 HARI DALAM SEMINGGU (AYYAMUL USBU'I)
+       ======================================================================== */
+    const DAYS_DATA = [
+      {
+        id: 1,
+        arab: "السَّبْتُ",
+        plain: "السبت",
+        letters: ["ا", "ل", "س", "ب", "ت"],
+        latin: "As-Sabtu",
+        indo: "Hari Sabtu",
+        exampleArab: "نَذْهَبُ إِلَى الْمَدْرَسَةِ يَوْمَ السَّبْتِ",
+        exampleIndo: "Kita pergi ke sekolah pada hari Sabtu",
+        colorClass: "pixar-card-sky",
+        badgeBg: "bg-sky-100 text-sky-800",
+        emoji: "🌤️"
+      },
+      {
+        id: 2,
+        arab: "اْلأَحَدُ",
+        plain: "الأحد",
+        letters: ["ا", "ل", "أ", "ح", "د"],
+        latin: "Al-Ahadu",
+        indo: "Hari Ahad (Minggu)",
+        exampleArab: "يَوْمُ اْلأَحَدِ يَوْمُ الرَّاحَةِ وَالرِّيَاضَةِ",
+        exampleIndo: "Hari Ahad adalah hari istirahat dan olahraga",
+        colorClass: "pixar-card-gold",
+        badgeBg: "bg-amber-100 text-amber-800",
+        emoji: "☀️"
+      },
+      {
+        id: 3,
+        arab: "الاِثْنَانِ",
+        plain: "الاثنان",
+        letters: ["ا", "ل", "ا", "ث", "ن", "ا", "ن"],
+        latin: "Al-Itsnaini",
+        indo: "Hari Senin",
+        exampleArab: "نَقْرَأُ الْمُطَالَعَةَ يَوْمَ الاِثْنَانِ",
+        exampleIndo: "Kita membaca pelajaran Muthola'ah pada hari Senin",
+        colorClass: "pixar-card-emerald",
+        badgeBg: "bg-emerald-100 text-emerald-800",
+        emoji: "📘"
+      },
+      {
+        id: 4,
+        arab: "الثُّلاَثَاءُ",
+        plain: "الثلاثاء",
+        letters: ["ا", "ل", "ث", "ل", "ا", "ث", "ا", "ء"],
+        latin: "Ats-Tsulatsa'u",
+        indo: "Hari Selasa",
+        exampleArab: "بَعْدَ الاِثْنَانِ يَوْمُ الثُّلاَثَاءِ",
+        exampleIndo: "Setelah hari Senin adalah hari Selasa",
+        colorClass: "pixar-card-purple",
+        badgeBg: "bg-purple-100 text-purple-800",
+        emoji: "✏️"
+      },
+      {
+        id: 5,
+        arab: "اْلأَرْبِعَاءُ",
+        plain: "الأربعاء",
+        letters: ["ا", "ل", "أ", "ر", "ب", "ع", "ا", "ء"],
+        latin: "Al-Arbi'a'u",
+        indo: "Hari Rabu",
+        exampleArab: "نَتَعَلَّمُ اللُّغَةَ الْعَرَبِيَّةَ يَوْمَ اْلأَرْبِعَاءِ",
+        exampleIndo: "Kita belajar bahasa Arab pada hari Rabu",
+        colorClass: "pixar-card-coral",
+        badgeBg: "bg-rose-100 text-rose-800",
+        emoji: "🌿"
+      },
+      {
+        id: 6,
+        arab: "الْخَمِيْسُ",
+        plain: "الخميس",
+        letters: ["ا", "ل", "خ", "م", "ي", "س"],
+        latin: "Al-Khamisu",
+        indo: "Hari Kamis",
+        exampleArab: "قَبْلَ الْجُمُعَةِ يَوْمُ الْخَمِيْسِ",
+        exampleIndo: "Sebelum hari Jumat adalah hari Kamis",
+        colorClass: "pixar-card-sky",
+        badgeBg: "bg-sky-100 text-sky-800",
+        emoji: "⭐"
+      },
+      {
+        id: 7,
+        arab: "الْجُمُعَةُ",
+        plain: "الجمعة",
+        letters: ["ا", "ل", "ج", "م", "ع", "ة"],
+        latin: "Al-Jumu'atu",
+        indo: "Hari Jumat",
+        exampleArab: "الْجُمُعَةُ سَيِّدُ اْلأَيَّامِ",
+        exampleIndo: "Hari Jumat adalah penghulu segala hari",
+        colorClass: "pixar-card-emerald",
+        badgeBg: "bg-emerald-100 text-emerald-800",
+        emoji: "🕌"
+      }
+    ];
+
+    /* ========================================================================
+       2. SISTEM EFEK SUARA 3D PIXAR (WEB AUDIO API) & PELAFALAN ARAB (TTS)
+       ======================================================================== */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        initAudioContext();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(170, now + 0.22);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === 'win') {
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + i * 0.1);
+            g.gain.setValueAtTime(0.2, now + i * 0.1);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.28);
+            o.start(now + i * 0.1);
+            o.stop(now + i * 0.1 + 0.28);
+          });
+        }
+      } catch (e) {
+        // Abaikan jika browser memblokir audio sebelum interaksi
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+      if (soundEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = 'Suara Aktif';
+        playSound('click');
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Suara Mati';
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakArabic(text) {
+      playSound('click');
+      if (!soundEnabled) return;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ar-SA';
+        utterance.rate = 0.85;
+        utterance.pitch = 1.05;
+        // Cari suara Arab jika tersedia
+        const voices = window.speechSynthesis.getVoices();
+        const arVoice = voices.find(v => v.lang.includes('ar'));
+        if (arVoice) utterance.voice = arVoice;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    function speakFullText() {
+      const fullText = "أَيَّامُ اْلأُسْبُوْعِ. هِيَ: السَّبْتُ، اْلأَحَدُ، الاِثْنَانِ، الثُّلاَثَاءُ، اْلأَرْبِعَاءُ، الْخَمِيْسُ، الْجُمُعَةُ.";
+      speakArabic(fullText);
+    }
+
+    /* ========================================================================
+       3. KONFETI 3D SELEBRASI
+       ======================================================================== */
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#38BDF8', '#FBBF24', '#34D399', '#FB7185', '#C084FC', '#F97316'];
+      const particles = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        r: Math.random() * 8 + 5,
+        d: Math.random() * 40 + 10,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        tilt: Math.random() * 10 - 5,
+        tiltAngle: 0,
+        tiltSpeed: Math.random() * 0.08 + 0.04
+      }));
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.tiltAngle += p.tiltSpeed;
+          p.y += (Math.cos(p.d) + 3.5);
+          p.x += Math.sin(p.tiltAngle) * 1.5;
+
+          ctx.beginPath();
+          ctx.fillStyle = p.color;
+          ctx.roundRect(p.x, p.y, p.r * 1.4, p.r * 0.8, 3);
+          ctx.fill();
+        });
+        frame++;
+        if (frame < 130) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+
+    /* ========================================================================
+       4. NAVIGASI ANTAR MENU
+       ======================================================================== */
+    const MENUS = ['panduan', 'tujuan', 'materi', 'gim', 'kuis', 'pengembang'];
+
+    function switchMenu(menuName) {
+      playSound('click');
+      // Hentikan timer gim 3 jika pindah menu
+      if (speedGameTimer) {
+        clearInterval(speedGameTimer);
+        speedGameTimer = null;
+      }
+
+      MENUS.forEach(m => {
+        const sec = document.getElementById(`sec-${m}`);
+        const nav = document.getElementById(`nav-${m}`);
+        if (m === menuName) {
+          sec.classList.remove('hidden');
+          nav.classList.add('nav-active');
+        } else {
+          sec.classList.add('hidden');
+          nav.classList.remove('nav-active');
+        }
+      });
+
+      if (menuName === 'gim') {
+        selectGame(currentGameTab || 1);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ========================================================================
+       5. RENDER KARTU MATERI 3D FLIP
+       ======================================================================== */
+    function renderMateriCards() {
+      const grid = document.getElementById('materi-cards-grid');
+      grid.innerHTML = DAYS_DATA.map((day, idx) => `
+        <div class="perspective-1000 h-72 cursor-pointer" onclick="this.classList.toggle('flipped'); playSound('click')">
+          <div class="flip-inner">
+            <!-- Sisi Depan: Tulisan Arab Besar & Pelafalan -->
+            <div class="flip-front ${day.colorClass} text-white p-5 flex flex-col justify-between items-center text-center gloss-overlay">
+              <div class="w-full flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-white/25 font-extrabold text-xs">Hari ke-${idx + 1}</span>
+                <span class="text-2xl">${day.emoji}</span>
+              </div>
+
+              <div>
+                <div class="font-arab text-5xl sm:text-6xl font-bold drop-shadow-md mb-2">
+                  ${day.arab}
+                </div>
+                <div class="font-pixar text-lg font-bold bg-black/15 px-4 py-1 rounded-full inline-block">
+                  ${day.latin}
+                </div>
+              </div>
+
+              <div class="w-full flex items-center justify-between gap-2 pt-2">
+                <button type="button" onclick="event.stopPropagation(); speakArabic('${day.arab}')" class="btn-3d btn-3d-white px-3.5 py-2 text-xs sm:text-sm flex-1">
+                  🔊 Dengar
+                </button>
+                <span class="text-xs font-extrabold bg-white/20 px-3 py-2 rounded-xl">
+                  🔄 Balik Kartu
+                </span>
+              </div>
+            </div>
+
+            <!-- Sisi Belakang: Arti & Contoh Kalimat Muthola'ah -->
+            <div class="flip-back pixar-card p-5 flex flex-col justify-between text-center">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full ${day.badgeBg} font-extrabold text-xs">${day.latin}</span>
+                <span class="text-xs font-bold text-slate-400">🔄 Ketuk Kembali</span>
+              </div>
+
+              <div>
+                <div class="text-xs font-extrabold uppercase text-slate-400 tracking-wider">Artinya</div>
+                <h3 class="font-pixar text-2xl font-extrabold text-slate-800 mt-0.5">${day.indo}</h3>
+              </div>
+
+              <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3">
+                <div class="text-[11px] font-extrabold text-sky-600 mb-1">Contoh Kalimat:</div>
+                <div class="font-arab text-xl font-bold text-slate-800 leading-relaxed">
+                  ${day.exampleArab}
+                </div>
+                <div class="text-xs text-slate-600 font-bold mt-1">
+                  "${day.exampleIndo}"
+                </div>
+              </div>
+
+              <button type="button" onclick="event.stopPropagation(); speakArabic('${day.exampleArab}')" class="btn-3d btn-3d-blue py-2 px-3 text-xs w-full">
+                🔊 Dengarkan Contoh Kalimat
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ========================================================================
+       6. MENU 4: 4 GIM EDUKATIF INTERAKTIF
+       ======================================================================== */
+    let currentGameTab = 1;
+    let speedGameTimer = null;
+
+    function selectGame(gameNumber) {
+      playSound('click');
+      currentGameTab = gameNumber;
+      if (speedGameTimer) {
+        clearInterval(speedGameTimer);
+        speedGameTimer = null;
+      }
+
+      [1, 2, 3, 4].forEach(n => {
+        const tab = document.getElementById(`tab-game-${n}`);
+        if (n === gameNumber) {
+          tab.classList.add('nav-active');
+        } else {
+          tab.classList.remove('nav-active');
+        }
+      });
+
+      if (gameNumber === 1) initGame1Sort();
+      if (gameNumber === 2) initGame2Memory();
+      if (gameNumber === 3) initGame3Speed();
+      if (gameNumber === 4) initGame4Letters();
+    }
+
+    /* -------------------- GIM 1: URUTKAN 7 HARI (تَرْتِيْبُ الأَيَّامِ) -------------------- */
+    let g1Placed = [];
+    let g1Pool = [];
+
+    function initGame1Sort() {
+      g1Placed = [];
+      g1Pool = [...DAYS_DATA].sort(() => Math.random() - 0.5);
+      renderGame1();
+    }
+
+    function renderGame1() {
+      const arena = document.getElementById('game-arena');
+      const isComplete = g1Placed.length === 7;
+
+      arena.innerHTML = `
+        <div class="text-center mb-4">
+          <h3 class="font-pixar text-xl sm:text-2xl font-extrabold text-slate-800">
+            🔢 Gim 1: Urutkan Hari (<span class="font-arab text-2xl text-sky-600">تَرْتِيْبُ الأَيَّامِ</span>)
+          </h3>
+          <p class="text-sm font-bold text-slate-600">
+            Ketuk nama hari secara berurutan mulai dari <strong>Hari ke-1 (السَّبْتُ / Sabtu)</strong> hingga <strong>Hari ke-7 (الْجُمُعَةُ / Jumat)</strong>!
+          </p>
+        </div>
+
+        <!-- Slot Urutan 1 sampai 7 -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 mb-6">
+          ${Array.from({ length: 7 }, (_, i) => {
+            const item = g1Placed[i];
+            return item ? `
+              <div class="pixar-card-emerald text-white rounded-2xl p-3 text-center animate-pop">
+                <div class="text-xs font-extrabold opacity-90">Ke-${i + 1}</div>
+                <div class="font-arab text-2xl sm:text-3xl font-bold my-1">${item.arab}</div>
+                <div class="text-xs font-bold">${item.indo.replace('Hari ', '')}</div>
+              </div>
+            ` : `
+              <div class="border-3 border-dashed border-sky-300 bg-white rounded-2xl p-3 text-center flex flex-col items-center justify-center min-h-[104px]">
+                <span class="w-7 h-7 rounded-full bg-sky-100 text-sky-700 font-extrabold text-xs flex items-center justify-center mb-1">${i + 1}</span>
+                <span class="text-xs font-bold text-slate-400">Kosong</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Pesan Status / Pemenang -->
+        <div id="g1-msg" class="text-center mb-4 font-extrabold text-base min-h-[28px]">
+          ${isComplete ? '<span class="text-emerald-600 text-xl">🎉 Mumtaz! Kamu berhasil mengurutkan semua hari dengan tepat!</span>' : ''}
+        </div>
+
+        <!-- Pilihan Kartu Acak -->
+        ${!isComplete ? `
+          <div class="flex flex-wrap justify-center gap-3">
+            ${g1Pool.map(day => `
+              <button onclick="pickDayG1(${day.id})" class="btn-3d btn-3d-white px-5 py-3 text-center flex-col min-w-[120px]">
+                <span class="font-arab text-2xl sm:text-3xl font-bold text-slate-800">${day.arab}</span>
+              </button>
+            `).join('')}
+          </div>
+        ` : `
+          <div class="text-center">
+            <button onclick="initGame1Sort()" class="btn-3d btn-3d-blue px-6 py-3 text-base">
+              🔄 Main Lagi
+            </button>
+          </div>
+        `}
+      `;
+    }
+
+    function pickDayG1(dayId) {
+      const expectedId = g1Placed.length + 1;
+      const msgEl = document.getElementById('g1-msg');
+
+      if (dayId === expectedId) {
+        const picked = g1Pool.find(d => d.id === dayId);
+        g1Placed.push(picked);
+        g1Pool = g1Pool.filter(d => d.id !== dayId);
+        speakArabic(picked.arab);
+        playSound('correct');
+        renderGame1();
+        if (g1Placed.length === 7) {
+          playSound('win');
+          launchConfetti();
+        }
+      } else {
+        playSound('wrong');
+        msgEl.innerHTML = `<span class="text-rose-600">❌ Ups! Belum tepat. Cari hari ke-${expectedId} ya!</span>`;
+      }
+    }
+
+    /* -------------------- GIM 2: KARTU MEMORI 3D (لُعْبَةُ الذَّاكِرَةِ) -------------------- */
+    let g2Cards = [];
+    let g2Flipped = [];
+    let g2MatchedCount = 0;
+    let g2Lock = false;
+
+    function initGame2Memory() {
+      // Ambil 6 hari acak agar jadi 12 kartu (6 pasang) yang pas di mobile & desktop
+      const selected = [...DAYS_DATA].sort(() => Math.random() - 0.5).slice(0, 6);
+      const deck = [];
+      selected.forEach(d => {
+        deck.push({ pairId: d.id, type: 'arab', text: d.arab, matched: false });
+        deck.push({ pairId: d.id, type: 'indo', text: d.indo, matched: false });
+      });
+      g2Cards = deck.sort(() => Math.random() - 0.5);
+      g2Flipped = [];
+      g2MatchedCount = 0;
+      g2Lock = false;
+      renderGame2();
+    }
+
+    function renderGame2() {
+      const arena = document.getElementById('game-arena');
+      const isWon = g2MatchedCount === 6;
+
+      arena.innerHTML = `
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="font-pixar text-xl sm:text-2xl font-extrabold text-slate-800">
+              🃏 Gim 2: Kartu Memori 3D (<span class="font-arab text-2xl text-emerald-600">لُعْبَةُ الذَّاكِرَةِ</span>)
+            </h3>
+            <p class="text-sm font-bold text-slate-600">Cocokkan tulisan Arab hari dengan artinya dalam Bahasa Indonesia!</p>
+          </div>
+          <div class="px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-sm">
+            Pasangan: ${g2MatchedCount} / 6
+          </div>
+        </div>
+
+        ${isWon ? `
+          <div class="text-center py-8 animate-pop">
+            <div class="text-5xl mb-2">🌟🏆🌟</div>
+            <h4 class="font-pixar text-2xl font-extrabold text-emerald-700 mb-2">Luar Biasa! Semua Kartu Cocok!</h4>
+            <button onclick="initGame2Memory()" class="btn-3d btn-3d-green px-6 py-3 text-base">🔄 Main Lagi</button>
+          </div>
+        ` : `
+          <div class="grid grid-cols-3 sm:grid-cols-4 gap-3">
+            ${g2Cards.map((card, idx) => {
+              const isOpen = card.matched || g2Flipped.includes(idx);
+              if (card.matched) {
+                return `
+                  <div class="pixar-card-emerald text-white rounded-2xl h-24 sm:h-28 flex items-center justify-center p-2 text-center opacity-90">
+                    <span class="${card.type === 'arab' ? 'font-arab text-2xl sm:text-3xl font-bold' : 'font-pixar text-sm sm:text-base font-bold'}">${card.text}</span>
+                  </div>
+                `;
+              }
+              if (isOpen) {
+                return `
+                  <div class="pixar-card border-2 border-amber-400 rounded-2xl h-24 sm:h-28 flex items-center justify-center p-2 text-center animate-pop">
+                    <span class="${card.type === 'arab' ? 'font-arab text-2xl sm:text-3xl font-bold text-sky-700' : 'font-pixar text-sm sm:text-base font-extrabold text-slate-800'}">${card.text}</span>
+                  </div>
+                `;
+              }
+              return `
+                <button onclick="flipCardG2(${idx})" class="btn-3d btn-3d-purple h-24 sm:h-28 rounded-2xl text-3xl font-extrabold">
+                  ❓
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    function flipCardG2(idx) {
+      if (g2Lock || g2Flipped.includes(idx) || g2Cards[idx].matched) return;
+      playSound('click');
+      g2Flipped.push(idx);
+      if (g2Cards[idx].type === 'arab') {
+        speakArabic(g2Cards[idx].text);
+      }
+      renderGame2();
+
+      if (g2Flipped.length === 2) {
+        g2Lock = true;
+        const [i1, i2] = g2Flipped;
+        if (g2Cards[i1].pairId === g2Cards[i2].pairId) {
+          setTimeout(() => {
+            g2Cards[i1].matched = true;
+            g2Cards[i2].matched = true;
+            g2MatchedCount++;
+            g2Flipped = [];
+            g2Lock = false;
+            playSound('correct');
+            renderGame2();
+            if (g2MatchedCount === 6) {
+              playSound('win');
+              launchConfetti();
+            }
+          }, 450);
+        } else {
+          setTimeout(() => {
+            playSound('wrong');
+            g2Flipped = [];
+            g2Lock = false;
+            renderGame2();
+          }, 800);
+        }
+      }
+    }
+
+    /* -------------------- GIM 3: TANGKAP KATA CEPAT (سِبَاقُ السُّرْعَةِ) -------------------- */
+    let g3Score = 0;
+    let g3Time = 30;
+    let g3Target = null;
+    let g3Options = [];
+    let g3Active = false;
+
+    function initGame3Speed() {
+      g3Score = 0;
+      g3Time = 30;
+      g3Active = true;
+      nextRoundG3();
+
+      if (speedGameTimer) clearInterval(speedGameTimer);
+      speedGameTimer = setInterval(() => {
+        g3Time--;
+        const timeEl = document.getElementById('g3-timer');
+        if (timeEl) timeEl.textContent = `${g3Time}d`;
+        if (g3Time <= 0) {
+          clearInterval(speedGameTimer);
+          speedGameTimer = null;
+          g3Active = false;
+          playSound('win');
+          if (g3Score >= 50) launchConfetti();
+          renderGame3End();
+        }
+      }, 1000);
+    }
+
+    function nextRoundG3() {
+      g3Target = DAYS_DATA[Math.floor(Math.random() * DAYS_DATA.length)];
+      const others = DAYS_DATA.filter(d => d.id !== g3Target.id).sort(() => Math.random() - 0.5).slice(0, 3);
+      g3Options = [g3Target, ...others].sort(() => Math.random() - 0.5);
+      renderGame3();
+    }
+
+    function renderGame3() {
+      const arena = document.getElementById('game-arena');
+      arena.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div>
+            <h3 class="font-pixar text-xl sm:text-2xl font-extrabold text-slate-800">
+              ⚡ Gim 3: Tangkap Kata Cepat (<span class="font-arab text-2xl text-amber-600">سِبَاقُ السُّرْعَةِ</span>)
+            </h3>
+            <p class="text-sm font-bold text-slate-600">Pilih tulisan Arab yang sesuai sebelum waktu habis!</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-4 py-1.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-sm">Skor: ${g3Score}</span>
+            <span id="g3-timer" class="px-4 py-1.5 rounded-full bg-rose-100 text-rose-800 font-extrabold text-sm">${g3Time}d</span>
+          </div>
+        </div>
+
+        <div class="pixar-card-gold text-amber-950 rounded-3xl p-6 text-center mb-6 gloss-overlay">
+          <div class="text-xs font-extrabold uppercase tracking-wider mb-1">Carilah Bahasa Arab dari:</div>
+          <div class="font-pixar text-3xl sm:text-4xl font-extrabold">${g3Target.indo}</div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-xl mx-auto">
+          ${g3Options.map(opt => `
+            <button onclick="answerG3(${opt.id})" class="btn-3d btn-3d-blue py-5 px-4 text-center">
+              <span class="font-arab text-3xl sm:text-4xl font-bold">${opt.arab}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function answerG3(id) {
+      if (!g3Active) return;
+      if (id === g3Target.id) {
+        g3Score += 10;
+        playSound('correct');
+        speakArabic(g3Target.arab);
+        nextRoundG3();
+      } else {
+        g3Score = Math.max(0, g3Score - 5);
+        playSound('wrong');
+        renderGame3();
+      }
+    }
+
+    function renderGame3End() {
+      const arena = document.getElementById('game-arena');
+      arena.innerHTML = `
+        <div class="text-center py-8 animate-pop">
+          <div class="text-5xl mb-2">⏱️🎉</div>
+          <h3 class="font-pixar text-2xl sm:text-3xl font-extrabold text-slate-800">Waktu Habis!</h3>
+          <p class="text-slate-600 font-bold mt-1">Skor Akhir Kecepatanmu:</p>
+          <div class="font-pixar text-5xl font-black text-amber-500 my-3">${g3Score} Poin</div>
+          <button onclick="initGame3Speed()" class="btn-3d btn-3d-gold px-7 py-3.5 text-base">🔄 Main Lagi</button>
+        </div>
+      `;
+    }
+
+    /* -------------------- GIM 4: SUSUN HURUF HIJAIYAH (تَرْكِيْبُ الْحُرُوْفِ) -------------------- */
+    let g4Day = null;
+    let g4Scrambled = [];
+    let g4Built = [];
+
+    function initGame4Letters() {
+      g4Day = DAYS_DATA[Math.floor(Math.random() * DAYS_DATA.length)];
+      g4Built = [];
+      g4Scrambled = g4Day.letters.map((char, idx) => ({ id: idx, char, used: false })).sort(() => Math.random() - 0.5);
+      renderGame4();
+    }
+
+    function renderGame4() {
+      const arena = document.getElementById('game-arena');
+      const isSolved = g4Built.length === g4Day.letters.length;
+
+      arena.innerHTML = `
+        <div class="text-center mb-4">
+          <h3 class="font-pixar text-xl sm:text-2xl font-extrabold text-slate-800">
+            🧩 Gim 4: Susun Huruf Hijaiyah (<span class="font-arab text-2xl text-rose-600">تَرْكِيْبُ الْحُرُوْفِ</span>)
+          </h3>
+          <p class="text-sm font-bold text-slate-600">Susun huruf-huruf berikut menjadi kata bahasa Arab yang tepat!</p>
+        </div>
+
+        <div class="pixar-card-coral text-white rounded-3xl p-5 text-center max-w-md mx-auto mb-5 gloss-overlay">
+          <div class="text-xs font-extrabold uppercase opacity-90">Susun Kata Untuk:</div>
+          <div class="font-pixar text-2xl sm:text-3xl font-extrabold mt-0.5">${g4Day.indo}</div>
+        </div>
+
+        <!-- Kotak Hasil Susunan (Kanan ke Kiri / RTL) -->
+        <div dir="rtl" class="flex flex-wrap justify-center gap-2 mb-4 min-h-[68px] bg-white border-2 border-slate-300 rounded-2xl p-3 max-w-lg mx-auto shadow-inner">
+          ${g4Day.letters.map((_, idx) => {
+            const item = g4Built[idx];
+            return item ? `
+              <span class="w-12 h-12 rounded-xl bg-emerald-500 text-white font-arab text-3xl font-bold flex items-center justify-center shadow animate-pop">
+                ${item.char}
+              </span>
+            ` : `
+              <span class="w-12 h-12 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 flex items-center justify-center text-slate-300 font-bold">
+                •
+              </span>
+            `;
+          }).join('')}
+        </div>
+
+        <div id="g4-feedback" class="text-center font-extrabold text-base min-h-[28px] mb-3">
+          ${isSolved ? `<span class="text-emerald-600 text-xl">🎉 Hebat! Kata yang terbentuk: <span class="font-arab text-3xl">${g4Day.arab}</span></span>` : ''}
+        </div>
+
+        ${!isSolved ? `
+          <div class="flex flex-wrap justify-center gap-2.5 max-w-lg mx-auto">
+            ${g4Scrambled.map(tile => `
+              <button ${tile.used ? 'disabled' : ''} onclick="pickLetterG4(${tile.id})" class="btn-3d ${tile.used ? 'opacity-30 bg-slate-200 cursor-not-allowed' : 'btn-3d-white'} w-14 h-14 text-center">
+                <span class="font-arab text-3xl font-bold text-slate-800">${tile.char}</span>
+              </button>
+            `).join('')}
+          </div>
+        ` : `
+          <div class="text-center">
+            <button onclick="initGame4Letters()" class="btn-3d btn-3d-coral px-6 py-3 text-base">
+              ➡️ Kata Berikutnya
+            </button>
+          </div>
+        `}
+      `;
+    }
+
+    function pickLetterG4(tileId) {
+      const nextIndex = g4Built.length;
+      const expectedChar = g4Day.letters[nextIndex];
+      const tile = g4Scrambled.find(t => t.id === tileId);
+      const fb = document.getElementById('g4-feedback');
+
+      if (tile && tile.char === expectedChar) {
+        tile.used = true;
+        g4Built.push(tile);
+        playSound('correct');
+        renderGame4();
+        if (g4Built.length === g4Day.letters.length) {
+          speakArabic(g4Day.arab);
+          playSound('win');
+          launchConfetti();
+        }
+      } else {
+        playSound('wrong');
+        fb.innerHTML = `<span class="text-rose-600">❌ Huruf urutan ke-${nextIndex + 1} belum tepat, coba huruf lain!</span>`;
+      }
+    }
+
+    /* ========================================================================
+       7. MENU 5: KUIS EVALUASI (7 SOAL PG DENGAN 3 PILIHAN JAWABAN)
+       ======================================================================== */
+    const QUIZ_QUESTIONS = [
+      {
+        q: "Apa arti dari judul materi muthola'ah <span class='font-arab text-2xl text-sky-700 font-bold'>أَيَّامُ اْلأُسْبُوْعِ</span>?",
+        options: [
+          "Bulan-bulan dalam setahun",
+          "Hari-hari dalam seminggu",
+          "Waktu-waktu shalat"
+        ],
+        answer: 1,
+        explanation: "أَيَّامُ اْلأُسْبُوْعِ (Ayyamul Usbu'i) artinya hari-hari dalam seminggu."
+      },
+      {
+        q: "Dalam teks muthola'ah, hari pertama yang disebutkan pada <span class='font-arab text-2xl text-sky-700 font-bold'>أَيَّامُ اْلأُسْبُوْعِ</span> adalah...",
+        options: [
+          "<span class='font-arab text-2xl font-bold'>السَّبْتُ</span> (Sabtu)",
+          "<span class='font-arab text-2xl font-bold'>الاِثْنَانِ</span> (Senin)",
+          "<span class='font-arab text-2xl font-bold'>الْجُمُعَةُ</span> (Jumat)"
+        ],
+        answer: 0,
+        explanation: "Urutan teks dimulai dari السَّبْتُ (As-Sabtu = Hari Sabtu)."
+      },
+      {
+        q: "Bahasa Arab dari <strong>Hari Selasa</strong> adalah...",
+        options: [
+          "<span class='font-arab text-2xl font-bold'>اْلأَرْبِعَاءُ</span>",
+          "<span class='font-arab text-2xl font-bold'>الثُّلاَثَاءُ</span>",
+          "<span class='font-arab text-2xl font-bold'>الْخَمِيْسُ</span>"
+        ],
+        answer: 1,
+        explanation: "الثُّلاَثَاءُ (Ats-Tsulatsa'u) berarti Hari Selasa."
+      },
+      {
+        q: "Kata <span class='font-arab text-2xl text-sky-700 font-bold'>اْلأَرْبِعَاءُ</span> memiliki arti...",
+        options: [
+          "Hari Rabu",
+          "Hari Kamis",
+          "Hari Ahad"
+        ],
+        answer: 0,
+        explanation: "اْلأَرْبِعَاءُ (Al-Arbi'a'u) artinya Hari Rabu."
+      },
+      {
+        q: "Hari apakah setelah hari <span class='font-arab text-2xl text-sky-700 font-bold'>اْلأَحَدُ</span> (Ahad/Minggu)?",
+        options: [
+          "<span class='font-arab text-2xl font-bold'>السَّبْتُ</span>",
+          "<span class='font-arab text-2xl font-bold'>الْخَمِيْسُ</span>",
+          "<span class='font-arab text-2xl font-bold'>الاِثْنَانِ</span>"
+        ],
+        answer: 2,
+        explanation: "Setelah hari Ahad (اْلأَحَدُ) adalah hari Senin (الاِثْنَانِ)."
+      },
+      {
+        q: "Hari apakah sebelum hari <span class='font-arab text-2xl text-sky-700 font-bold'>الْجُمُعَةُ</span> (Jumat)?",
+        options: [
+          "<span class='font-arab text-2xl font-bold'>الْخَمِيْسُ</span> (Kamis)",
+          "<span class='font-arab text-2xl font-bold'>السَّبْتُ</span> (Sabtu)",
+          "<span class='font-arab text-2xl font-bold'>الثُّلاَثَاءُ</span> (Selasa)"
+        ],
+        answer: 0,
+        explanation: "Sebelum hari Jumat (الْجُمُعَةُ) adalah hari Kamis (الْخَمِيْسُ)."
+      },
+      {
+        q: "Lengkapilah potongan teks berikut: <span class='font-arab text-2xl text-sky-700 font-bold'>...، اْلأَرْبِعَاءُ، الْخَمِيْسُ، الْجُمُعَةُ</span>",
+        options: [
+          "<span class='font-arab text-2xl font-bold'>اْلأَحَدُ</span>",
+          "<span class='font-arab text-2xl font-bold'>الثُّلاَثَاءُ</span>",
+          "<span class='font-arab text-2xl font-bold'>السَّبْتُ</span>"
+        ],
+        answer: 1,
+        explanation: "Sebelum اْلأَرْبِعَاءُ (Rabu) adalah الثُّلاَثَاءُ (Selasa)."
+      }
+    ];
+
+    let qIndex = 0;
+    let qCorrectCount = 0;
+    let qAnswered = false;
+    let qUserHistory = [];
+
+    function startQuiz() {
+      playSound('click');
+      qIndex = 0;
+      qCorrectCount = 0;
+      qAnswered = false;
+      qUserHistory = [];
+
+      document.getElementById('quiz-intro').classList.add('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-play').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      qAnswered = false;
+      const item = QUIZ_QUESTIONS[qIndex];
+      const letters = ['A', 'B', 'C'];
+
+      document.getElementById('quiz-progress-text').textContent = `Soal ${qIndex + 1} dari ${QUIZ_QUESTIONS.length}`;
+      document.getElementById('quiz-score-live').textContent = `Benar: ${qCorrectCount}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((qIndex + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+      document.getElementById('quiz-question-text').innerHTML = `${qIndex + 1}. ${item.q}`;
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.add('hidden');
+      document.getElementById('btn-next-question').classList.add('hidden');
+
+      const optsContainer = document.getElementById('quiz-options');
+      optsContainer.innerHTML = item.options.map((opt, idx) => `
+        <button onclick="selectQuizOption(${idx})" id="q-opt-${idx}" class="btn-3d btn-3d-white w-full p-4 justify-start text-left text-base sm:text-lg">
+          <span class="w-9 h-9 rounded-xl bg-sky-100 text-sky-800 font-black flex items-center justify-center flex-shrink-0 mr-2">
+            ${letters[idx]}
+          </span>
+          <span class="font-bold text-slate-800">${opt}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectQuizOption(chosenIdx) {
+      if (qAnswered) return;
+      qAnswered = true;
+
+      const item = QUIZ_QUESTIONS[qIndex];
+      const isCorrect = chosenIdx === item.answer;
+      const fb = document.getElementById('quiz-feedback');
+
+      if (isCorrect) {
+        qCorrectCount++;
+        playSound('correct');
+        document.getElementById(`q-opt-${chosenIdx}`).classList.replace('btn-3d-white', 'btn-3d-green');
+        fb.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-emerald-100 border-2 border-emerald-400 text-emerald-900 animate-pop';
+        fb.innerHTML = `✅ <strong>Benar!</strong> ${item.explanation}`;
+      } else {
+        playSound('wrong');
+        document.getElementById(`q-opt-${chosenIdx}`).classList.replace('btn-3d-white', 'btn-3d-coral');
+        document.getElementById(`q-opt-${item.answer}`).classList.replace('btn-3d-white', 'btn-3d-green');
+        fb.className = 'rounded-2xl p-4 mb-4 font-bold text-sm sm:text-base bg-rose-100 border-2 border-rose-400 text-rose-900 animate-pop';
+        fb.innerHTML = `❌ <strong>Kurang Tepat.</strong> ${item.explanation}`;
+      }
+
+      qUserHistory.push({
+        qNum: qIndex + 1,
+        isCorrect,
+        explanation: item.explanation
+      });
+
+      document.getElementById('quiz-score-live').textContent = `Benar: ${qCorrectCount}`;
+      const nextBtn = document.getElementById('btn-next-question');
+      nextBtn.textContent = qIndex === QUIZ_QUESTIONS.length - 1 ? 'Lihat Nilai & Sertifikat 🏆' : 'Soal Berikutnya ➔';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      playSound('click');
+      if (qIndex < QUIZ_QUESTIONS.length - 1) {
+        qIndex++;
+        renderQuizQuestion();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      document.getElementById('quiz-play').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+
+      const nameInput = document.getElementById('student-name').value.trim();
+      const classInput = document.getElementById('student-class').value.trim();
+      const finalScore = Math.round((qCorrectCount / QUIZ_QUESTIONS.length) * 100);
+
+      document.getElementById('cert-name').textContent = nameInput || 'Santri Hebat';
+      document.getElementById('cert-class').textContent = `Kelas: ${classInput || '1 SMP'}`;
+      document.getElementById('cert-score').textContent = finalScore;
+      document.getElementById('cert-summary').textContent = `Kamu menjawab benar ${qCorrectCount} dari ${QUIZ_QUESTIONS.length} soal!`;
+
+      let pred = '';
+      if (finalScore >= 85) {
+        pred = 'مُمْتَازٌ (Mumtaz / Istimewa)';
+        playSound('win');
+        launchConfetti();
+      } else if (finalScore >= 70) {
+        pred = 'جَيِّدٌ جِدًّا (Jayyid Jiddan / Sangat Baik)';
+        playSound('win');
+        launchConfetti();
+      } else {
+        pred = 'جَيِّدٌ (Jayyid / Terus Berlatih Ya!)';
+        playSound('correct');
+      }
+      document.getElementById('cert-predicate').textContent = pred;
+
+      const reviewList = document.getElementById('quiz-review-list');
+      reviewList.innerHTML = qUserHistory.map(h => `
+        <div class="p-3 rounded-xl border ${h.isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
+          <strong>Soal ${h.qNum}:</strong> ${h.isCorrect ? '✅ Benar' : '❌ Salah'} — ${h.explanation}
+        </div>
+      `).join('');
+    }
+
+    function resetQuiz() {
+      playSound('click');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-intro').classList.remove('hidden');
+    }
+
+    /* ========================================================================
+       8. INISIALISASI SAAT HALAMAN DIMUAT
+       ======================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMateriCards();
+      document.getElementById('nav-panduan').classList.add('nav-active');
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+    });
+  </script>
+</body>
+</html>
